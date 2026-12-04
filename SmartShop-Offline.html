@@ -1,0 +1,2615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+  <title>SmartShop — Offline Portable App</title>
+  <meta name="theme-color" content="#0f3d2e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SmartShop">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzBiMmYyMyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjYwJSIgc3RvcC1jb2xvcj0iIzE0NjMzZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxYjhhNTQiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImdvbGQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmJiZjI0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2Y1OWUwYiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPCEtLSBCYWNrZ3JvdW5kIHdpdGggcm91bmRlZCBjb3JuZXJzIC0tPgogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTA4IiBmaWxsPSJ1cmwoI2JnKSIvPgogIAogIDwhLS0gT3V0ZXIgU3RvcmUgUm9vZiAvIEF3bmluZyAtLT4KICA8cGF0aCBkPSJNOTYgMjAwIEwyNTYgMTAwIEw0MTYgMjAwIEw5NiAyMDAgWiIgZmlsbD0idXJsKCNnb2xkKSIvPgogIAogIDwhLS0gU2hvcCBCYWcgLyBCYXNlIC0tPgogIDxyZWN0IHg9IjEyMCIgeT0iMjEwIiB3aWR0aD0iMjcyIiBoZWlnaHQ9IjIwMCIgcng9IjIwIiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9IjAuOTUiLz4KICAKICA8IS0tIFNob3BwaW5nIEJhZyBIYW5kbGVzIC0tPgogIDxwYXRoIGQ9Ik0xOTAgMjEwIFYxNjAgQzE5MCAxMjUsIDMyMiAxMjUsIDMyMiAxNjAgVjIxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGYzZDJlIiBzdHJva2Utd2lkdGg9IjIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAKICA8IS0tIEdyb3d0aCBUcmVuZCBBcnJvdyAmIFNwYXJrbGUgaW5zaWRlIC0tPgogIDxwYXRoIGQ9Ik0xNzAgMzQwIEwyMzAgMjgwIEwyODAgMzEwIEwzNDAgMjUwIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMGI5ODEiIHN0cm9rZS13aWR0aD0iMTgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwb2x5Z29uIHBvaW50cz0iMzQ1LDI0NSAzMjAsMjQ1IDM0NSwyNzAiIGZpbGw9IiMxMGI5ODEiLz4KICAKICA8IS0tIEFjY2VudCBCYWRnZSAvIENvaW4gLS0+CiAgPGNpcmNsZSBjeD0iMzYwIiBjeT0iMzUwIiByPSIzOCIgZmlsbD0idXJsKCNnb2xkKSIvPgogIDx0ZXh0IHg9IjM2MCIgeT0iMzYyIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIzNCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwZjNkMmUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlM8L3RleHQ+Cjwvc3ZnPgo=">
+  <style>
+/* SmartShop Modern PWA Design System */
+:root {
+  --pri-900: #0a251c;
+  --pri-800: #0f3d2e;
+  --pri-700: #14533d;
+  --pri-600: #10b981;
+  --pri-500: #34d399;
+  --pri-100: #d1fae5;
+  --pri-50:  #ecfdf5;
+
+  --acc-600: #d97706;
+  --acc-500: #f59e0b;
+  --acc-100: #fef3c7;
+
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-subtle: #f1f5f9;
+  --border: #e2e8f0;
+  --border-focus: #10b981;
+
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --text-subtle: #94a3b8;
+  --text-inverse: #ffffff;
+
+  --danger-bg: #fef2f2;
+  --danger-text: #b91c1c;
+  --danger-border: #fecaca;
+
+  --success-bg: #ecfdf5;
+  --success-text: #047857;
+  --success-border: #a7f3d0;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.04);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.05);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #090d10;
+  --surface: #11171d;
+  --surface-subtle: #19222b;
+  --border: #232f3c;
+  --border-focus: #34d399;
+
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-subtle: #64748b;
+
+  --pri-800: #0a251c;
+  --pri-700: #0f3d2e;
+
+  --danger-bg: #2d1517;
+  --danger-text: #f87171;
+  --danger-border: #4e1d24;
+
+  --success-bg: #0e271d;
+  --success-text: #6ee7b7;
+  --success-border: #144933;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.45);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.5);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Tabular numbers for financial stats */
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* App Container Layout */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Desktop Sidebar */
+.sidebar {
+  width: 260px;
+  background-color: var(--pri-800);
+  color: var(--text-inverse);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 24px 16px;
+  flex-shrink: 0;
+  z-index: 40;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 24px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  background: var(--acc-500);
+  display: grid;
+  place-items: center;
+  color: var(--pri-900);
+  font-weight: 800;
+  font-size: 20px;
+  box-shadow: 0 4px 10px rgba(245, 158, 11, 0.3);
+}
+
+.sidebar-title {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.sidebar-shop-name {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 170px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 20px;
+  flex: 1;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  color: rgba(255, 255, 255, 0.75);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 14.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+  width: 100%;
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.nav-link.active {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: inset 3px 0 var(--acc-500);
+}
+
+.nav-badge {
+  margin-left: auto;
+  background: var(--acc-500);
+  color: var(--pri-900);
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.sidebar-footer {
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Main Content Area */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-bottom: 80px; /* Space for mobile nav */
+}
+
+@media (min-width: 769px) {
+  .main-content {
+    padding-bottom: 24px;
+  }
+}
+
+/* Top App Bar */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.top-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mobile-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (min-width: 769px) {
+  .mobile-brand {
+    display: none;
+  }
+}
+
+.top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Mobile Bottom Navigation */
+.mobile-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  z-index: 50;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.05);
+}
+
+@media (min-width: 769px) {
+  .mobile-nav {
+    display: none;
+  }
+}
+
+.mobile-nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 8px 4px;
+  flex: 1;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.15s ease;
+}
+
+.mobile-nav-btn.active {
+  color: var(--pri-700);
+  font-weight: 700;
+}
+
+[data-theme="dark"] .mobile-nav-btn.active {
+  color: var(--pri-500);
+}
+
+.mobile-nav-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Content Container */
+.container {
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 16px;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding: 24px;
+  }
+}
+
+/* Page Header */
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 24px;
+}
+
+@media (min-width: 640px) {
+  .page-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.page-title {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--text-main);
+}
+
+.page-subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Cards & Grid */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 18px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-main);
+}
+
+.grid-cols-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.grid-cols-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .grid-cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.grid-cols-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+/* KPI / Stat Cards */
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stat-value {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.02em;
+}
+
+.stat-sub {
+  font-size: 12.5px;
+  color: var(--text-subtle);
+}
+
+/* Profit & Loss Receipt Card */
+.receipt-card {
+  background: var(--surface);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 0;
+  font-size: 14.5px;
+}
+
+.receipt-row.total {
+  border-top: 2px solid var(--text-main);
+  margin-top: 10px;
+  padding-top: 12px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.receipt-row.subtotal {
+  border-top: 1px dashed var(--border);
+  margin-top: 6px;
+  padding-top: 8px;
+  font-weight: 600;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background-color: var(--pri-700);
+  color: #fff;
+  box-shadow: 0 2px 4px rgba(15, 61, 46, 0.2);
+}
+
+.btn-primary:hover {
+  background-color: var(--pri-800);
+}
+
+.btn-secondary {
+  background-color: var(--surface-subtle);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background-color: var(--border);
+}
+
+.btn-accent {
+  background-color: var(--acc-500);
+  color: var(--pri-900);
+  font-weight: 700;
+}
+
+.btn-accent:hover {
+  background-color: var(--acc-600);
+  color: #fff;
+}
+
+.btn-danger {
+  background-color: var(--danger-bg);
+  color: var(--danger-text);
+  border: 1px solid var(--danger-border);
+}
+
+.btn-danger:hover {
+  background-color: #fee2e2;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: var(--radius-sm);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-icon {
+  padding: 8px;
+  border-radius: var(--radius-md);
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-icon:hover {
+  background: var(--surface-subtle);
+}
+
+/* Form Controls */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.form-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 14.5px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  font-family: inherit;
+}
+
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .form-row {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    align-items: flex-end;
+  }
+}
+
+/* Tables */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table th {
+  padding: 12px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid var(--border);
+  background: var(--surface);
+}
+
+.table td {
+  padding: 12px 14px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.table tr:hover td {
+  background: var(--surface-subtle);
+}
+
+/* Badges & Pills */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.badge-success {
+  background-color: var(--success-bg);
+  color: var(--success-text);
+  border: 1px solid var(--success-border);
+}
+
+.badge-warning {
+  background-color: var(--acc-100);
+  color: #92400e;
+}
+
+.badge-danger {
+  background-color: var(--danger-bg);
+  color: var(--danger-text);
+  border: 1px solid var(--danger-border);
+}
+
+.badge-neutral {
+  background-color: var(--surface-subtle);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+/* Chart Bars */
+.chart-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 180px;
+  padding-top: 20px;
+}
+
+.chart-bar-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.chart-val {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.chart-bar-outer {
+  width: 100%;
+  max-width: 36px;
+  background: var(--surface-subtle);
+  border-radius: 6px 6px 0 0;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.chart-bar-inner {
+  width: 100%;
+  background: linear-gradient(180deg, var(--pri-500) 0%, var(--pri-700) 100%);
+  border-radius: 6px 6px 0 0;
+  transition: height 0.4s ease;
+  min-height: 4px;
+}
+
+.chart-bar-inner.best {
+  background: linear-gradient(180deg, var(--acc-500) 0%, var(--acc-600) 100%);
+}
+
+.chart-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Point of Sale (POS) Styles */
+.pos-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 900px) {
+  .pos-layout {
+    grid-template-columns: 1.3fr 1fr;
+  }
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.product-item-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.product-item-card:hover {
+  border-color: var(--pri-600);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.product-item-card:active {
+  transform: scale(0.98);
+}
+
+.product-item-card.out-of-stock {
+  opacity: 0.5;
+  pointer-events: none;
+  background: var(--surface-subtle);
+}
+
+.cart-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 80px;
+}
+
+.cart-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.cart-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-subtle);
+  border-radius: var(--radius-sm);
+  padding: 3px 6px;
+}
+
+.cart-step-btn {
+  background: none;
+  border: none;
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+}
+
+/* Modals & Dialogs */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 100;
+  padding: 0;
+  animation: fadeIn 0.15s ease;
+}
+
+@media (min-width: 640px) {
+  .modal-overlay {
+    align-items: center;
+    padding: 20px;
+  }
+}
+
+.modal-content {
+  background: var(--surface);
+  width: 100%;
+  max-width: 520px;
+  border-radius: 20px 20px 0 0;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-xl);
+  padding: 24px;
+  animation: slideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 640px) {
+  .modal-content {
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    animation: zoomIn 0.15s ease;
+  }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Thermal Printable Receipt Styles */
+.thermal-receipt {
+  background: #fff !important;
+  color: #000 !important;
+  font-family: 'JetBrains Mono', monospace;
+  padding: 20px;
+  border: 1px dashed #999;
+  border-radius: 4px;
+  max-width: 320px;
+  margin: 0 auto;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.receipt-header {
+  text-align: center;
+  margin-bottom: 14px;
+  border-bottom: 1px dashed #000;
+  padding-bottom: 10px;
+}
+
+.receipt-shop-title {
+  font-size: 17px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.receipt-divider {
+  border-top: 1px dashed #000;
+  margin: 8px 0;
+}
+
+.receipt-barcode {
+  text-align: center;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin: 12px 0 4px;
+}
+
+/* Offline Banner */
+.offline-banner {
+  background: var(--acc-500);
+  color: #1a1300;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* PWA Install Banner */
+.install-card {
+  background: linear-gradient(135deg, var(--pri-800) 0%, var(--pri-700) 100%);
+  color: #fff;
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .install-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* Auth Screens */
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: linear-gradient(160deg, #071f17 0%, #0f3d2e 50%, #155b43 100%);
+}
+
+.auth-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+  max-width: 440px;
+  width: 100%;
+  padding: 32px 28px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* PRINT MEDIA QUERY FOR PHYSICAL THERMAL PRINTERS */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .receipt-print-area, .receipt-print-area * {
+    visibility: visible;
+  }
+  .receipt-print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 80mm;
+    margin: 0;
+    padding: 4mm;
+    border: none;
+    box-shadow: none;
+  }
+  .modal-overlay, .modal-header, .btn, .no-print {
+    display: none !important;
+  }
+}
+
+
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="modal-root"></div>
+  <script>
+/**
+ * SmartShop - Retail Management & Inventory PWA
+ * Clean, lightweight, fully offline-capable client-side architecture.
+ */
+
+// --- Global State & Persistence ---
+const STORAGE_KEY = 'smartshop_db';
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (err) {
+    console.warn('Failed to parse local storage state:', err);
+  }
+  return {
+    users: [],
+    shops: {},
+    activeUserId: null,
+    theme: 'light',
+    currency: 'UGX'
+  };
+}
+
+let AppState = loadState();
+
+function persistState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(AppState));
+  } catch (err) {
+    console.error('Storage quota exceeded or unavailable:', err);
+  }
+}
+
+// Helper utilities
+const generateId = () => Math.random().toString(36).substring(2, 9) + Date.now().toString(36).substring(4);
+
+const escapeHtml = (str) => {
+  if (str === null || str === undefined) return '';
+  return String(str).replace(/[&<>"']/g, (m) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[m]));
+};
+
+const formatCurrency = (amount) => {
+  const sym = AppState.currency || 'UGX';
+  const val = Math.round(Number(amount) || 0).toLocaleString();
+  return `${sym} ${val}`;
+};
+
+const formatTimestamp = (ts) => {
+  if (!ts) return '';
+  const d = new Date(ts);
+  return d.toLocaleDateString(undefined, {
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit'
+  });
+};
+
+// Current Session Helpers
+function getCurrentUser() {
+  if (!AppState.activeUserId) return null;
+  return AppState.users.find(u => u.id === AppState.activeUserId) || null;
+}
+
+function getCurrentShop() {
+  if (!AppState.activeUserId) return null;
+  return AppState.shops[AppState.activeUserId] || null;
+}
+
+// Application Navigation & Modal State
+let currentTab = 'dash';
+let authMode = 'login'; // 'login' | 'register'
+let feedbackMessage = { type: '', text: '' };
+let activeCart = [];
+let searchQuery = '';
+let activeCategoryFilter = 'all';
+let currentReceiptModal = null; // Holds sale object for receipt modal
+let activeRestockProductId = null;
+
+// --- Notification Banner ---
+function notify(text, type = 'success') {
+  feedbackMessage = { type, text };
+  renderApp();
+  setTimeout(() => {
+    if (feedbackMessage.text === text) {
+      feedbackMessage = { type: '', text: '' };
+      renderApp();
+    }
+  }, 4000);
+}
+
+// --- Theme Handling ---
+function toggleAppTheme() {
+  const nextTheme = AppState.theme === 'dark' ? 'light' : 'dark';
+  AppState.theme = nextTheme;
+  persistState();
+  document.documentElement.setAttribute('data-theme', nextTheme);
+  renderApp();
+}
+
+// --- Authentication Actions ---
+function handleAuth(event) {
+  event.preventDefault();
+  const form = new FormData(event.target);
+  const email = (form.get('email') || '').trim().toLowerCase();
+  const password = form.get('password') || '';
+
+  if (password.length < 5) {
+    notify('Password should have at least 5 characters.', 'error');
+    return;
+  }
+
+  if (authMode === 'register') {
+    const name = (form.get('name') || '').trim();
+    if (!name) {
+      notify('Please provide your name.', 'error');
+      return;
+    }
+    const exists = AppState.users.some(u => u.email === email);
+    if (exists) {
+      notify('An account with this email already exists.', 'error');
+      return;
+    }
+    const newUser = { id: generateId(), name, email, passwordHash: btoa(password) };
+    AppState.users.push(newUser);
+    AppState.activeUserId = newUser.id;
+    notify('Welcome! Let us set up your store.', 'success');
+  } else {
+    const user = AppState.users.find(u => u.email === email && u.passwordHash === btoa(password));
+    if (!user) {
+      notify('Invalid email or password.', 'error');
+      return;
+    }
+    AppState.activeUserId = user.id;
+    notify(`Welcome back, ${user.name}!`, 'success');
+  }
+
+  persistState();
+  renderApp();
+}
+
+function handleLogout() {
+  AppState.activeUserId = null;
+  activeCart = [];
+  currentTab = 'dash';
+  persistState();
+  renderApp();
+}
+
+// --- Shop Profile Setup & Updates ---
+function handleCreateShop(event) {
+  event.preventDefault();
+  const form = new FormData(event.target);
+  const name = (form.get('name') || '').trim();
+  const type = form.get('type') || 'Retail Store';
+  const currency = form.get('currency') || 'UGX';
+
+  if (!name) {
+    notify('Please enter your shop name.', 'error');
+    return;
+  }
+
+  AppState.shops[AppState.activeUserId] = {
+    name,
+    type,
+    phone: '',
+    address: '',
+    products: [],
+    sales: [],
+    expenses: []
+  };
+  AppState.currency = currency;
+
+  persistState();
+  notify('Shop setup successfully completed!', 'success');
+  renderApp();
+}
+
+function handleUpdateShop(event) {
+  event.preventDefault();
+  const form = new FormData(event.target);
+  const shop = getCurrentShop();
+  if (!shop) return;
+
+  shop.name = (form.get('name') || '').trim();
+  shop.type = form.get('type');
+  shop.phone = (form.get('phone') || '').trim();
+  shop.address = (form.get('address') || '').trim();
+  AppState.currency = form.get('currency') || 'UGX';
+
+  persistState();
+  notify('Store settings updated.', 'success');
+  renderApp();
+}
+
+// --- Product & Inventory Management ---
+function handleAddProduct(event) {
+  event.preventDefault();
+  const form = new FormData(event.target);
+  const shop = getCurrentShop();
+  if (!shop) return;
+
+  const name = (form.get('name') || '').trim();
+  const category = (form.get('category') || 'General').trim();
+  const sellingPrice = Number(form.get('price')) || 0;
+  const costPrice = Number(form.get('cost')) || 0;
+  const stock = Number(form.get('stock')) || 0;
+  const minStock = Number(form.get('minStock')) || 5;
+
+  if (!name) {
+    notify('Enter a product name.', 'error');
+    return;
+  }
+  if (sellingPrice < 0 || costPrice < 0 || stock < 0) {
+    notify('Prices and quantities cannot be negative.', 'error');
+    return;
+  }
+
+  const existing = shop.products.find(p => p.name.toLowerCase() === name.toLowerCase());
+  if (existing) {
+    notify(`A product named "${name}" already exists.`, 'error');
+    return;
+  }
+
+  shop.products.push({
+    id: generateId(),
+    name,
+    category,
+    price: sellingPrice,
+    cost: costPrice,
+    stock,
+    minStock,
+    createdAt: Date.now()
+  });
+
+  persistState();
+  notify(`Added ${name} (${stock} units in stock).`, 'success');
+  renderApp();
+}
+
+function openRestockModal(productId) {
+  activeRestockProductId = productId;
+  renderApp();
+}
+
+function handleConfirmRestock(event) {
+  event.preventDefault();
+  const shop = getCurrentShop();
+  if (!shop || !activeRestockProductId) return;
+
+  const product = shop.products.find(p => p.id === activeRestockProductId);
+  if (!product) return;
+
+  const qty = Number(new FormData(event.target).get('qty')) || 0;
+  if (qty <= 0) {
+    notify('Please enter a valid restock quantity.', 'error');
+    return;
+  }
+
+  product.stock += qty;
+  activeRestockProductId = null;
+  persistState();
+  notify(`Restocked ${product.name}: new quantity is ${product.stock}.`, 'success');
+  renderApp();
+}
+
+function handleDeleteProduct(productId) {
+  const shop = getCurrentShop();
+  if (!shop) return;
+  const product = shop.products.find(p => p.id === productId);
+  if (!product) return;
+
+  if (confirm(`Remove "${product.name}" from your catalog?`)) {
+    shop.products = shop.products.filter(p => p.id !== productId);
+    activeCart = activeCart.filter(item => item.productId !== productId);
+    persistState();
+    notify(`Removed ${product.name}.`, 'success');
+    renderApp();
+  }
+}
+
+// --- Point of Sale & Checkout ---
+function addToCart(productId) {
+  const shop = getCurrentShop();
+  if (!shop) return;
+  const product = shop.products.find(p => p.id === productId);
+  if (!product) return;
+
+  const cartEntry = activeCart.find(c => c.productId === productId);
+  const currentInCart = cartEntry ? cartEntry.qty : 0;
+
+  if (currentInCart + 1 > product.stock) {
+    notify(`Only ${product.stock} units of ${product.name} available.`, 'error');
+    return;
+  }
+
+  if (cartEntry) {
+    cartEntry.qty += 1;
+  } else {
+    activeCart.push({
+      productId: product.id,
+      name: product.name,
+      price: product.price,
+      cost: product.cost,
+      qty: 1
+    });
+  }
+
+  renderApp();
+}
+
+function updateCartQuantity(productId, delta) {
+  const shop = getCurrentShop();
+  if (!shop) return;
+  const product = shop.products.find(p => p.id === productId);
+  const cartEntry = activeCart.find(c => c.productId === productId);
+  if (!cartEntry) return;
+
+  const newQty = cartEntry.qty + delta;
+  if (newQty <= 0) {
+    activeCart = activeCart.filter(c => c.productId !== productId);
+  } else if (newQty > (product ? product.stock : 0)) {
+    notify(`Cannot exceed available inventory (${product.stock}).`, 'error');
+  } else {
+    cartEntry.qty = newQty;
+  }
+
+  renderApp();
+}
+
+function handleCompleteSale(event) {
+  event.preventDefault();
+  const shop = getCurrentShop();
+  if (!shop || activeCart.length === 0) return;
+
+  // Validate stock availability
+  for (const item of activeCart) {
+    const product = shop.products.find(p => p.id === item.productId);
+    if (!product || item.qty > product.stock) {
+      notify(`Inventory changed for ${item.name}. Please review cart.`, 'error');
+      return;
+    }
+  }
+
+  const form = new FormData(event.target);
+  const paymentMethod = form.get('paymentMethod') || 'Cash';
+  const customerName = (form.get('customerName') || '').trim();
+  const amountTendered = Number(form.get('amountTendered')) || 0;
+
+  // Calculate totals
+  const totalAmount = activeCart.reduce((sum, item) => sum + item.qty * item.price, 0);
+  const totalCost = activeCart.reduce((sum, item) => sum + item.qty * item.cost, 0);
+
+  // Deduct stock
+  activeCart.forEach(item => {
+    const p = shop.products.find(prod => prod.id === item.productId);
+    if (p) p.stock -= item.qty;
+  });
+
+  const saleRecord = {
+    id: 'RCP-' + Math.floor(100000 + Math.random() * 900000),
+    timestamp: Date.now(),
+    items: [...activeCart],
+    total: totalAmount,
+    totalCost,
+    grossProfit: totalAmount - totalCost,
+    paymentMethod,
+    customerName,
+    amountTendered: amountTendered > 0 ? amountTendered : totalAmount,
+    change: amountTendered > totalAmount ? amountTendered - totalAmount : 0
+  };
+
+  shop.sales.unshift(saleRecord);
+  activeCart = [];
+  currentReceiptModal = saleRecord;
+
+  persistState();
+  notify(`Sale completed: ${formatCurrency(totalAmount)}`, 'success');
+  renderApp();
+}
+
+// --- Expenses ---
+function handleAddExpense(event) {
+  event.preventDefault();
+  const shop = getCurrentShop();
+  if (!shop) return;
+  const form = new FormData(event.target);
+
+  const description = (form.get('description') || '').trim();
+  const amount = Number(form.get('amount')) || 0;
+  const category = form.get('category') || 'General';
+
+  if (!description) {
+    notify('Please describe what the expense was for.', 'error');
+    return;
+  }
+  if (amount <= 0) {
+    notify('Expense amount must be greater than zero.', 'error');
+    return;
+  }
+
+  shop.expenses.unshift({
+    id: generateId(),
+    timestamp: Date.now(),
+    description,
+    category,
+    amount
+  });
+
+  persistState();
+  notify('Expense recorded successfully.', 'success');
+  renderApp();
+}
+
+function handleDeleteExpense(expenseId) {
+  const shop = getCurrentShop();
+  if (!shop) return;
+  if (confirm('Delete this expense entry?')) {
+    shop.expenses = shop.expenses.filter(x => x.id !== expenseId);
+    persistState();
+    notify('Expense deleted.', 'success');
+    renderApp();
+  }
+}
+
+// --- Business Analytics & Advisor ---
+function calculateMetrics() {
+  const shop = getCurrentShop();
+  if (!shop) return { revenue: 0, cogs: 0, grossProfit: 0, expenses: 0, netProfit: 0, stockValue: 0, lowStockItems: [] };
+
+  const revenue = shop.sales.reduce((sum, s) => sum + s.total, 0);
+  const cogs = shop.sales.reduce((sum, s) => sum + (s.totalCost || 0), 0);
+  const grossProfit = revenue - cogs;
+  const expenses = shop.expenses.reduce((sum, x) => sum + x.amount, 0);
+  const netProfit = grossProfit - expenses;
+  const stockValue = shop.products.reduce((sum, p) => sum + p.stock * p.cost, 0);
+  const lowStockItems = shop.products.filter(p => p.stock <= (p.minStock || 5));
+
+  return { revenue, cogs, grossProfit, expenses, netProfit, stockValue, lowStockItems };
+}
+
+function generateAdvisorInsights() {
+  const shop = getCurrentShop();
+  if (!shop) return [];
+  const metrics = calculateMetrics();
+  const insights = [];
+
+  if (shop.sales.length < 2) {
+    return [{
+      title: 'Begin Recording Sales',
+      type: 'neutral',
+      desc: 'Once you log at least 2 or 3 sales, the advisor will calculate trends, margins, and stock replenishment recommendations.'
+    }];
+  }
+
+  // 1. Best Seller Analysis
+  const salesByProduct = {};
+  shop.sales.forEach(s => {
+    s.items.forEach(i => {
+      salesByProduct[i.name] = (salesByProduct[i.name] || 0) + i.qty;
+    });
+  });
+  const sortedSellers = Object.entries(salesByProduct).sort((a, b) => b[1] - a[1]);
+  if (sortedSellers.length > 0) {
+    const top = sortedSellers[0];
+    insights.push({
+      title: `Top Performer: ${top[0]}`,
+      type: 'success',
+      desc: `You have sold ${top[1]} units. Ensure this item is never out of stock to preserve daily revenue.`
+    });
+  }
+
+  // 2. Urgent Restock Alert
+  if (metrics.lowStockItems.length > 0) {
+    const names = metrics.lowStockItems.map(p => `${p.name} (${p.stock} left)`).join(', ');
+    insights.push({
+      title: 'Inventory Restock Alert',
+      type: 'warning',
+      desc: `The following products are running low: ${names}. Consider reordering soon.`
+    });
+  }
+
+  // 3. Profit Margin Health
+  const thinMarginProducts = shop.products.filter(p => p.price > 0 && ((p.price - p.cost) / p.price) < 0.15);
+  if (thinMarginProducts.length > 0) {
+    insights.push({
+      title: 'Low Margin Caution',
+      type: 'warning',
+      desc: `${thinMarginProducts[0].name} has a margin under 15%. After factoring overhead expenses, you may break even or incur losses on it.`
+    });
+  }
+
+  // 4. Over-Expense Warning
+  if (metrics.expenses > metrics.grossProfit) {
+    insights.push({
+      title: 'Operating Expenses Exceed Gross Profit',
+      type: 'danger',
+      desc: `Your store expenses (${formatCurrency(metrics.expenses)}) are higher than gross profits (${formatCurrency(metrics.grossProfit)}). Review non-essential spending.`
+    });
+  }
+
+  return insights;
+}
+
+// --- Demo Dataset Generator ---
+function loadDemoDataset() {
+  const shop = getCurrentShop();
+  if (!shop) return;
+
+  shop.products = [
+    { id: generateId(), name: 'Refined Cooking Oil (1L)', category: 'Groceries', price: 12000, cost: 9500, stock: 18, minStock: 5 },
+    { id: generateId(), name: 'Basmati Rice (1kg)', category: 'Groceries', price: 7000, cost: 5200, stock: 24, minStock: 6 },
+    { id: generateId(), name: 'Laundry Bar Soap', category: 'Household', price: 4500, cost: 3400, stock: 4, minStock: 5 },
+    { id: generateId(), name: 'Granulated Sugar (1kg)', category: 'Groceries', price: 5500, cost: 4400, stock: 15, minStock: 5 },
+    { id: generateId(), name: 'Fresh Milk (500ml)', category: 'Dairy', price: 2500, cost: 1900, stock: 3, minStock: 5 }
+  ];
+
+  const now = Date.now();
+  shop.sales = [
+    {
+      id: 'RCP-582109',
+      timestamp: now - 3600000 * 3,
+      items: [
+        { productId: shop.products[0].id, name: shop.products[0].name, price: 12000, cost: 9500, qty: 2 },
+        { productId: shop.products[3].id, name: shop.products[3].name, price: 5500, cost: 4400, qty: 1 }
+      ],
+      total: 29500,
+      totalCost: 23400,
+      grossProfit: 6100,
+      paymentMethod: 'Cash',
+      amountTendered: 30000,
+      change: 500
+    },
+    {
+      id: 'RCP-582110',
+      timestamp: now - 3600000 * 20,
+      items: [
+        { productId: shop.products[1].id, name: shop.products[1].name, price: 7000, cost: 5200, qty: 3 }
+      ],
+      total: 21000,
+      totalCost: 15600,
+      grossProfit: 5400,
+      paymentMethod: 'Mobile Money',
+      amountTendered: 21000,
+      change: 0
+    }
+  ];
+
+  shop.expenses = [
+    { id: generateId(), timestamp: now - 3600000 * 24, description: 'Store Electricity Token', category: 'Utilities', amount: 15000 },
+    { id: generateId(), timestamp: now - 3600000 * 48, description: 'Boda Delivery & Transport', category: 'Logistics', amount: 8000 }
+  ];
+
+  persistState();
+  notify('Sample store catalog & transactions loaded.', 'success');
+  renderApp();
+}
+
+// --- Data Backup & Restore ---
+function exportShopData() {
+  const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(AppState, null, 2));
+  const downloadAnchor = document.createElement('a');
+  downloadAnchor.setAttribute('href', dataStr);
+  downloadAnchor.setAttribute('download', `smartshop-backup-${new Date().toISOString().slice(0, 10)}.json`);
+  document.body.appendChild(downloadAnchor);
+  downloadAnchor.click();
+  downloadAnchor.remove();
+}
+
+function handleImportShopData(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (parsed && typeof parsed === 'object') {
+        AppState = parsed;
+        persistState();
+        notify('Store database restored successfully!', 'success');
+        renderApp();
+      }
+    } catch (err) {
+      notify('Invalid backup JSON file.', 'error');
+    }
+  };
+  reader.readAsText(file);
+}
+
+// --- WhatsApp Receipt Generator ---
+function shareReceiptToWhatsApp(sale) {
+  const shop = getCurrentShop();
+  if (!sale || !shop) return;
+
+  let text = `*${shop.name}*\n`;
+  if (shop.phone) text += `Phone: ${shop.phone}\n`;
+  text += `Receipt: #${sale.id}\n`;
+  text += `Date: ${formatTimestamp(sale.timestamp)}\n`;
+  text += `--------------------------\n`;
+  sale.items.forEach(i => {
+    text += `${i.name}\n${i.qty} x ${formatCurrency(i.price)} = ${formatCurrency(i.qty * i.price)}\n`;
+  });
+  text += `--------------------------\n`;
+  text += `*TOTAL: ${formatCurrency(sale.total)}*\n`;
+  text += `Payment: ${sale.paymentMethod}\n`;
+  text += `\nThank you for shopping with us!`;
+
+  const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+  window.open(url, '_blank');
+}
+
+// --- UI Rendering Engine ---
+
+function renderAuthView() {
+  const isReg = authMode === 'register';
+  return `
+    <div class="auth-wrapper">
+      <div class="auth-card">
+        <div style="text-align: center; margin-bottom: 24px;">
+          <div class="sidebar-logo" style="margin: 0 auto 12px; width: 48px; height: 48px; font-size: 24px;">S</div>
+          <h1 style="font-size: 22px; font-weight: 800; margin: 0 0 6px;">SmartShop</h1>
+          <p style="font-size: 13.5px; color: var(--text-muted); margin: 0;">Retail Sales, Stock & Profit Manager</p>
+        </div>
+
+        <form onsubmit="handleAuth(event)">
+          ${isReg ? `
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input name="name" class="form-input" placeholder="e.g. Jerome Mukasa" required autocomplete="name">
+            </div>
+          ` : ''}
+
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input name="email" type="email" class="form-input" placeholder="shopkeeper@example.com" required autocomplete="email">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input name="password" type="password" class="form-input" placeholder="••••••••" required minlength="5">
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" style="margin-top: 14px;">
+            ${isReg ? 'Create Account' : 'Sign In'}
+          </button>
+        </form>
+
+        <div style="margin-top: 20px; text-align: center; font-size: 13.5px; color: var(--text-muted);">
+          ${isReg ? 'Already registered?' : 'New store owner?'}
+          <button type="button" class="btn" style="background:none; border:none; color: var(--pri-600); font-weight: 700; padding: 0 4px;" onclick="authMode = '${isReg ? 'login' : 'register'}'; renderApp();">
+            ${isReg ? 'Sign In' : 'Register Here'}
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderSetupView() {
+  return `
+    <div class="auth-wrapper">
+      <div class="auth-card">
+        <div style="margin-bottom: 20px;">
+          <h2 style="font-size: 22px; font-weight: 800; margin: 0 0 6px;">Set Up Your Store</h2>
+          <p style="font-size: 13.5px; color: var(--text-muted); margin: 0;">Enter your business profile details to begin.</p>
+        </div>
+
+        <form onsubmit="handleCreateShop(event)">
+          <div class="form-group">
+            <label class="form-label">Shop Name</label>
+            <input name="name" class="form-input" placeholder="e.g. Kampala Central Provisions" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Business Category</label>
+            <select name="type" class="form-select">
+              <option>Retail Store / Mini Mart</option>
+              <option>Wholesale</option>
+              <option>Kiosk / Tuck Shop</option>
+              <option>Pharmacy / Drug Shop</option>
+              <option>Hardware & Building</option>
+              <option>Electronics & Phones</option>
+              <option>Other Business</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Currency Symbol</label>
+            <select name="currency" class="form-select">
+              <option value="UGX">UGX (Ugandan Shilling)</option>
+              <option value="KES">KES (Kenyan Shilling)</option>
+              <option value="TZS">TZS (Tanzanian Shilling)</option>
+              <option value="USD">USD ($)</option>
+              <option value="NGN">NGN (₦)</option>
+              <option value="GHS">GHS (GH₵)</option>
+              <option value="ZAR">ZAR (R)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" style="margin-top: 14px;">
+            Save & Open Store
+          </button>
+        </form>
+      </div>
+    </div>
+  `;
+}
+
+// View: Dashboard
+function renderDashboard() {
+  const shop = getCurrentShop();
+  const m = calculateMetrics();
+
+  // Last 7 days sales calculation
+  const dayBars = [...Array(7)].map((_, i) => {
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    d.setDate(d.getDate() - 6 + i);
+    return {
+      dayLabel: d.toLocaleDateString(undefined, { weekday: 'short' }),
+      timestamp: d.getTime(),
+      total: 0
+    };
+  });
+
+  shop.sales.forEach(s => {
+    const bucket = dayBars.find(b => s.timestamp >= b.timestamp && s.timestamp < b.timestamp + 86400000);
+    if (bucket) bucket.total += s.total;
+  });
+
+  const maxDaily = Math.max(...dayBars.map(b => b.total), 1);
+
+  return `
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">${escapeHtml(shop.name)}</h1>
+        <p class="page-subtitle">${escapeHtml(shop.type)} &bull; ${m.lowStockItems.length > 0 ? `<span style="color:var(--danger-text); font-weight:700;">${m.lowStockItems.length} items low in stock</span>` : 'Stock healthy'}</p>
+      </div>
+      <div style="display:flex; gap:8px; margin-top:8px;">
+        <button class="btn btn-primary" onclick="currentTab='sales'; renderApp();">
+          + Record Sale
+        </button>
+        <button class="btn btn-secondary" onclick="loadDemoDataset();">
+          Load Sample Store
+        </button>
+      </div>
+    </div>
+
+    <!-- KPI Summary Grid -->
+    <div class="grid-cols-4" style="margin-bottom: 20px;">
+      <div class="stat-card">
+        <span class="stat-label">Sales Revenue</span>
+        <span class="stat-value num">${formatCurrency(m.revenue)}</span>
+        <span class="stat-sub">${shop.sales.length} transactions recorded</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Gross Profit</span>
+        <span class="stat-value num" style="color:var(--success-text);">${formatCurrency(m.grossProfit)}</span>
+        <span class="stat-sub">After product buying costs</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Store Expenses</span>
+        <span class="stat-value num" style="color:var(--danger-text);">${formatCurrency(m.expenses)}</span>
+        <span class="stat-sub">${shop.expenses.length} expense entries</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Net Profit</span>
+        <span class="stat-value num" style="color:${m.netProfit >= 0 ? 'var(--pri-600)' : 'var(--danger-text)'};">
+          ${formatCurrency(m.netProfit)}
+        </span>
+        <span class="stat-sub">Take-home earnings</span>
+      </div>
+    </div>
+
+    <!-- 7-Day Chart & Financial Statement -->
+    <div class="grid-cols-2">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Weekly Revenue Trends</h3>
+          <span class="badge badge-neutral">Last 7 Days</span>
+        </div>
+        <div class="chart-container">
+          ${dayBars.map(b => {
+            const pct = Math.round((b.total / maxDaily) * 100);
+            const isBest = b.total > 0 && b.total === maxDaily;
+            return `
+              <div class="chart-bar-group">
+                <span class="chart-val num">${b.total > 0 ? Math.round(b.total / 1000) + 'k' : ''}</span>
+                <div class="chart-bar-outer">
+                  <div class="chart-bar-inner ${isBest ? 'best' : ''}" style="height: ${Math.max(pct, 4)}%;"></div>
+                </div>
+                <span class="chart-label">${b.dayLabel}</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+
+      <div class="card receipt-card">
+        <div class="card-header">
+          <h3 class="card-title">Income Statement</h3>
+          <span class="badge badge-success">Live Balance</span>
+        </div>
+        <div class="receipt-row">
+          <span>Sales Revenue</span>
+          <span class="num font-bold">${formatCurrency(m.revenue)}</span>
+        </div>
+        <div class="receipt-row" style="color: var(--text-muted);">
+          <span>Cost of Goods Sold (COGS)</span>
+          <span class="num">- ${formatCurrency(m.cogs)}</span>
+        </div>
+        <div class="receipt-row subtotal">
+          <span>Gross Profit</span>
+          <span class="num">${formatCurrency(m.grossProfit)}</span>
+        </div>
+        <div class="receipt-row" style="color: var(--danger-text);">
+          <span>Store Expenses</span>
+          <span class="num">- ${formatCurrency(m.expenses)}</span>
+        </div>
+        <div class="receipt-row total">
+          <span>Net Store Profit</span>
+          <span class="num" style="color:${m.netProfit >= 0 ? 'var(--success-text)' : 'var(--danger-text)'};">
+            ${formatCurrency(m.netProfit)}
+          </span>
+        </div>
+        <p style="font-size: 12px; color: var(--text-subtle); margin: 10px 0 0;">
+          Revenue is not profit. Net profit reflects your real earnings after inventory costs and expenses.
+        </p>
+      </div>
+    </div>
+  `;
+}
+
+// View: Products & Inventory
+function renderProducts() {
+  const shop = getCurrentShop();
+  const categories = ['all', ...new Set(shop.products.map(p => p.category))];
+
+  const filtered = shop.products.filter(p => {
+    const matchesCat = activeCategoryFilter === 'all' || p.category === activeCategoryFilter;
+    const matchesQuery = !searchQuery || p.name.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesCat && matchesQuery;
+  });
+
+  return `
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Products & Inventory</h1>
+        <p class="page-subtitle">${shop.products.length} products listed in catalog</p>
+      </div>
+      <div>
+        <button class="btn btn-secondary" onclick="exportShopData()">
+          Export Inventory
+        </button>
+      </div>
+    </div>
+
+    <!-- Add Product Form Card -->
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Add New Inventory Item</h3>
+      </div>
+      <form onsubmit="handleAddProduct(event)">
+        <div class="form-row">
+          <div class="form-group" style="flex:2;">
+            <label class="form-label">Product Name</label>
+            <input name="name" class="form-input" placeholder="e.g. Sunlight Soap 500g" required>
+          </div>
+          <div class="form-group" style="flex:1;">
+            <label class="form-label">Category</label>
+            <input name="category" class="form-input" placeholder="Groceries" list="cat-suggestions">
+            <datalist id="cat-suggestions">
+              ${categories.filter(c => c !== 'all').map(c => `<option value="${escapeHtml(c)}">`).join('')}
+            </datalist>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Cost Price (${AppState.currency})</label>
+            <input name="cost" type="number" min="0" step="any" class="form-input" placeholder="0" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Selling Price (${AppState.currency})</label>
+            <input name="price" type="number" min="0" step="any" class="form-input" placeholder="0" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Opening Units</label>
+            <input name="stock" type="number" min="0" class="form-input" placeholder="10" required>
+          </div>
+          <div class="form-group">
+            <button type="submit" class="btn btn-primary btn-block">
+              Add Product
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Search & Filter Controls -->
+    <div style="display:flex; gap:12px; margin-bottom:16px; flex-wrap:wrap;">
+      <input type="text" class="form-input" style="max-width:280px;" placeholder="Search products..." 
+        value="${escapeHtml(searchQuery)}" oninput="searchQuery = this.value; renderApp();">
+      
+      <div style="display:flex; gap:6px; overflow-x:auto;">
+        ${categories.map(cat => `
+          <button class="btn btn-sm ${activeCategoryFilter === cat ? 'btn-primary' : 'btn-secondary'}"
+            onclick="activeCategoryFilter = '${escapeHtml(cat)}'; renderApp();">
+            ${cat === 'all' ? 'All Items' : escapeHtml(cat)}
+          </button>
+        `).join('')}
+      </div>
+    </div>
+
+    <!-- Products Table -->
+    <div class="card table-responsive" style="padding:0;">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Cost Price</th>
+            <th>Selling Price</th>
+            <th>Margin</th>
+            <th>Stock Status</th>
+            <th style="text-align:right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${filtered.length === 0 ? `
+            <tr>
+              <td colspan="7" style="text-align:center; padding:32px; color:var(--text-muted);">
+                No products found. Add your first product above.
+              </td>
+            </tr>
+          ` : filtered.map(p => {
+            const margin = p.price > 0 ? Math.round(((p.price - p.cost) / p.price) * 100) : 0;
+            const isLow = p.stock <= (p.minStock || 5);
+            return `
+              <tr>
+                <td style="font-weight:600;">${escapeHtml(p.name)}</td>
+                <td><span class="badge badge-neutral">${escapeHtml(p.category)}</span></td>
+                <td class="num">${formatCurrency(p.cost)}</td>
+                <td class="num font-bold">${formatCurrency(p.price)}</td>
+                <td><span class="badge ${margin >= 20 ? 'badge-success' : 'badge-warning'}">${margin}%</span></td>
+                <td>
+                  <span class="badge ${p.stock === 0 ? 'badge-danger' : isLow ? 'badge-warning' : 'badge-success'}">
+                    ${p.stock === 0 ? 'Out of stock' : `${p.stock} units`}
+                  </span>
+                </td>
+                <td style="text-align:right;">
+                  <button class="btn btn-sm btn-secondary" onclick="openRestockModal('${p.id}')">
+                    + Restock
+                  </button>
+                  <button class="btn btn-sm btn-danger" onclick="handleDeleteProduct('${p.id}')">
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            `;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+// View: Point of Sale (POS)
+function renderSalesPOS() {
+  const shop = getCurrentShop();
+  const cartTotal = activeCart.reduce((sum, item) => sum + item.qty * item.price, 0);
+
+  return `
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Point of Sale (POS)</h1>
+        <p class="page-subtitle">Tap items to add to sale checkout</p>
+      </div>
+    </div>
+
+    <div class="pos-layout">
+      <!-- Product Selection Grid -->
+      <div>
+        <div style="margin-bottom:14px;">
+          <input type="text" class="form-input" placeholder="Search product to sell..." 
+            value="${escapeHtml(searchQuery)}" oninput="searchQuery = this.value; renderApp();">
+        </div>
+
+        <div class="product-grid">
+          ${shop.products
+            .filter(p => !searchQuery || p.name.toLowerCase().includes(searchQuery.toLowerCase()))
+            .map(p => `
+              <div class="product-item-card ${p.stock <= 0 ? 'out-of-stock' : ''}" onclick="addToCart('${p.id}')">
+                <div>
+                  <div style="font-weight:700; font-size:14px; margin-bottom:4px;">${escapeHtml(p.name)}</div>
+                  <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(p.category)}</div>
+                </div>
+                <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center;">
+                  <span class="num" style="font-weight:800; color:var(--pri-700);">${formatCurrency(p.price)}</span>
+                  <span class="badge ${p.stock <= 5 ? 'badge-warning' : 'badge-neutral'}">${p.stock} left</span>
+                </div>
+              </div>
+            `).join('')}
+        </div>
+      </div>
+
+      <!-- Live Cart & Checkout Box -->
+      <div>
+        <div class="cart-box">
+          <div class="card-header" style="margin-bottom:12px;">
+            <h3 class="card-title">Current Customer Sale</h3>
+            <span class="badge badge-success">${activeCart.length} items</span>
+          </div>
+
+          <div style="min-height: 180px; max-height: 320px; overflow-y: auto; margin-bottom: 16px;">
+            ${activeCart.length === 0 ? `
+              <div style="text-align:center; padding:40px 10px; color:var(--text-muted); font-size:13.5px;">
+                Cart is empty. Tap any product on the left to add items.
+              </div>
+            ` : activeCart.map(item => `
+              <div class="cart-item-row">
+                <div style="flex:1;">
+                  <div style="font-weight:600; font-size:13.5px;">${escapeHtml(item.name)}</div>
+                  <div class="num" style="font-size:12px; color:var(--text-muted);">${formatCurrency(item.price)} each</div>
+                </div>
+                <div class="cart-stepper">
+                  <button type="button" class="cart-step-btn" onclick="updateCartQuantity('${item.productId}', -1)">−</button>
+                  <span class="num font-bold" style="font-size:13px; min-width:18px; text-align:center;">${item.qty}</span>
+                  <button type="button" class="cart-step-btn" onclick="updateCartQuantity('${item.productId}', 1)">+</button>
+                </div>
+                <div class="num font-bold" style="min-width:70px; text-align:right;">
+                  ${formatCurrency(item.qty * item.price)}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Checkout Form -->
+          ${activeCart.length > 0 ? `
+            <form onsubmit="handleCompleteSale(event)">
+              <div style="background:var(--surface-subtle); padding:12px; border-radius:var(--radius-md); margin-bottom:14px;">
+                <div style="display:flex; justify-content:space-between; font-size:14px; margin-bottom:6px;">
+                  <span>Subtotal</span>
+                  <span class="num font-bold">${formatCurrency(cartTotal)}</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:18px; font-weight:800; color:var(--pri-800);">
+                  <span>Total Due</span>
+                  <span class="num">${formatCurrency(cartTotal)}</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Payment Mode</label>
+                <select name="paymentMethod" class="form-select">
+                  <option>Cash</option>
+                  <option>Mobile Money (MTN / Airtel / M-Pesa)</option>
+                  <option>Card / Bank</option>
+                  <option>Credit / Debt Account</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Amount Tendered (Optional)</label>
+                <input name="amountTendered" type="number" step="any" class="form-input" placeholder="${cartTotal}">
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block" style="padding:12px; font-size:16px;">
+                Complete & Print Receipt
+              </button>
+            </form>
+          ` : ''}
+        </div>
+      </div>
+    </div>
+
+    <!-- Sales History Table -->
+    <div class="card" style="margin-top:24px;">
+      <div class="card-header">
+        <h3 class="card-title">Past Sales History</h3>
+      </div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Receipt</th>
+              <th>When</th>
+              <th>Items Sold</th>
+              <th>Payment</th>
+              <th>Total Amount</th>
+              <th style="text-align:right;">Receipt</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${shop.sales.length === 0 ? `
+              <tr><td colspan="6" style="text-align:center; padding:24px; color:var(--text-muted);">No sales recorded yet.</td></tr>
+            ` : shop.sales.map(s => `
+              <tr>
+                <td style="font-family:var(--font-mono); font-weight:700;">${s.id}</td>
+                <td>${formatTimestamp(s.timestamp)}</td>
+                <td>${s.items.map(i => `${escapeHtml(i.name)} &times; ${i.qty}`).join(', ')}</td>
+                <td><span class="badge badge-neutral">${s.paymentMethod}</span></td>
+                <td class="num font-bold">${formatCurrency(s.total)}</td>
+                <td style="text-align:right;">
+                  <button class="btn btn-sm btn-secondary" onclick="currentReceiptModal = ${JSON.stringify(s).replace(/"/g, '&quot;')}; renderApp();">
+                    View
+                  </button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+// View: Expenses
+function renderExpenses() {
+  const shop = getCurrentShop();
+  const totalExp = shop.expenses.reduce((sum, x) => sum + x.amount, 0);
+
+  return `
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Store Expenses</h1>
+        <p class="page-subtitle">Track rent, utility tokens, salaries, and operating overhead</p>
+      </div>
+      <div class="stat-card" style="padding:10px 18px;">
+        <span class="stat-label">Total Spent</span>
+        <span class="stat-value num" style="font-size:20px; color:var(--danger-text);">${formatCurrency(totalExp)}</span>
+      </div>
+    </div>
+
+    <!-- Add Expense Card -->
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Record New Expense</h3>
+      </div>
+      <form onsubmit="handleAddExpense(event)">
+        <div class="form-row">
+          <div class="form-group" style="flex:2;">
+            <label class="form-label">Expense Description</label>
+            <input name="description" class="form-input" placeholder="e.g. Shop monthly rent or electricity tokens" required>
+          </div>
+          <div class="form-group" style="flex:1;">
+            <label class="form-label">Category</label>
+            <select name="category" class="form-select">
+              <option>Rent</option>
+              <option>Utilities & Tokens</option>
+              <option>Transport & Logistics</option>
+              <option>Wages / Helper</option>
+              <option>Licensing & Taxes</option>
+              <option>General</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Amount (${AppState.currency})</label>
+            <input name="amount" type="number" min="1" step="any" class="form-input" placeholder="0" required>
+          </div>
+          <div class="form-group">
+            <button type="submit" class="btn btn-primary btn-block">
+              Save Expense
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Expenses Table -->
+    <div class="card table-responsive" style="padding:0;">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Date & Time</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th style="text-align:right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${shop.expenses.length === 0 ? `
+            <tr><td colspan="5" style="text-align:center; padding:32px; color:var(--text-muted);">No expenses logged yet.</td></tr>
+          ` : shop.expenses.map(x => `
+            <tr>
+              <td>${formatTimestamp(x.timestamp)}</td>
+              <td style="font-weight:600;">${escapeHtml(x.description)}</td>
+              <td><span class="badge badge-neutral">${escapeHtml(x.category)}</span></td>
+              <td class="num font-bold" style="color:var(--danger-text);">${formatCurrency(x.amount)}</td>
+              <td style="text-align:right;">
+                <button class="btn btn-sm btn-danger" onclick="handleDeleteExpense('${x.id}')">
+                  Delete
+                </button>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+// View: AI Business Advisor
+function renderAdvisor() {
+  const insights = generateAdvisorInsights();
+  const shop = getCurrentShop();
+
+  return `
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">AI Business Advisor</h1>
+        <p class="page-subtitle">Actionable guidance derived strictly from your sales, stock, and expenses</p>
+      </div>
+    </div>
+
+    <div style="display:grid; gap:16px;">
+      ${insights.map(item => `
+        <div class="card" style="border-left: 5px solid ${item.type === 'danger' ? 'var(--danger-text)' : item.type === 'warning' ? 'var(--acc-500)' : 'var(--pri-600)'};">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+            <h3 style="font-size:17px; font-weight:700; margin:0;">${escapeHtml(item.title)}</h3>
+            <span class="badge ${item.type === 'danger' ? 'badge-danger' : item.type === 'warning' ? 'badge-warning' : 'badge-success'}">
+              ${item.type.toUpperCase()}
+            </span>
+          </div>
+          <p style="margin:0; font-size:14.5px; color:var(--text-muted); line-height:1.5;">${escapeHtml(item.desc)}</p>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+// View: Settings
+function renderSettings() {
+  const user = getCurrentUser();
+  const shop = getCurrentShop();
+
+  return `
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Settings & Profile</h1>
+        <p class="page-subtitle">Manage store parameters, currency, theme, and data backups</p>
+      </div>
+    </div>
+
+    <div class="grid-cols-2">
+      <!-- Store Information -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Store Profile</h3>
+        </div>
+        <form onsubmit="handleUpdateShop(event)">
+          <div class="form-group">
+            <label class="form-label">Shop Name</label>
+            <input name="name" class="form-input" value="${escapeHtml(shop.name)}" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Business Category</label>
+            <select name="type" class="form-select">
+              <option ${shop.type === 'Retail Store / Mini Mart' ? 'selected' : ''}>Retail Store / Mini Mart</option>
+              <option ${shop.type === 'Wholesale' ? 'selected' : ''}>Wholesale</option>
+              <option ${shop.type === 'Kiosk / Tuck Shop' ? 'selected' : ''}>Kiosk / Tuck Shop</option>
+              <option ${shop.type === 'Pharmacy / Drug Shop' ? 'selected' : ''}>Pharmacy / Drug Shop</option>
+              <option ${shop.type === 'Hardware & Building' ? 'selected' : ''}>Hardware & Building</option>
+              <option ${shop.type === 'Other Business' ? 'selected' : ''}>Other Business</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Shop Phone Number</label>
+            <input name="phone" type="tel" class="form-input" value="${escapeHtml(shop.phone)}" placeholder="0700 000 000">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Physical Address / City</label>
+            <input name="address" class="form-input" value="${escapeHtml(shop.address)}" placeholder="e.g. Arua / Kampala, Uganda">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Currency Symbol</label>
+            <select name="currency" class="form-select">
+              <option value="UGX" ${AppState.currency === 'UGX' ? 'selected' : ''}>UGX (Ugandan Shilling)</option>
+              <option value="KES" ${AppState.currency === 'KES' ? 'selected' : ''}>KES (Kenyan Shilling)</option>
+              <option value="TZS" ${AppState.currency === 'TZS' ? 'selected' : ''}>TZS (Tanzanian Shilling)</option>
+              <option value="USD" ${AppState.currency === 'USD' ? 'selected' : ''}>USD ($)</option>
+              <option value="NGN" ${AppState.currency === 'NGN' ? 'selected' : ''}>NGN (₦)</option>
+              <option value="GHS" ${AppState.currency === 'GHS' ? 'selected' : ''}>GHS (GH₵)</option>
+              <option value="ZAR" ${AppState.currency === 'ZAR' ? 'selected' : ''}>ZAR (R)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            Save Shop Settings
+          </button>
+        </form>
+      </div>
+
+      <!-- Data Backup & Controls -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Data Backup & PWA Storage</h3>
+        </div>
+        <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:16px;">
+          Your sales and stock records are securely stored directly on this device for full offline reliability.
+        </p>
+
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <button class="btn btn-secondary" onclick="exportShopData()">
+            Export Full Store Backup (.JSON)
+          </button>
+
+          <label class="btn btn-secondary" style="cursor:pointer; text-align:center;">
+            Import & Restore Backup
+            <input type="file" accept=".json" style="display:none;" onchange="handleImportShopData(event)">
+          </label>
+
+          <button class="btn btn-secondary" onclick="toggleAppTheme()">
+            Switch Theme (Currently: ${AppState.theme})
+          </button>
+
+          <button class="btn btn-danger" onclick="if(confirm('Log out from this store session?')) handleLogout();">
+            Log Out (${escapeHtml(user ? user.name : '')})
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// Thermal Receipt Modal Renderer
+function renderReceiptModal() {
+  if (!currentReceiptModal) return '';
+  const sale = currentReceiptModal;
+  const shop = getCurrentShop();
+
+  return `
+    <div class="modal-overlay" onclick="if(event.target === this) { currentReceiptModal = null; renderApp(); }">
+      <div class="modal-content">
+        <div class="modal-header no-print">
+          <h3 class="modal-title">Customer Sale Receipt</h3>
+          <button class="close-btn" onclick="currentReceiptModal = null; renderApp();">&times;</button>
+        </div>
+
+        <!-- Receipt Print Box -->
+        <div class="receipt-print-area">
+          <div class="thermal-receipt">
+            <div class="receipt-header">
+              <div class="receipt-shop-title">${escapeHtml(shop.name)}</div>
+              ${shop.address ? `<div>${escapeHtml(shop.address)}</div>` : ''}
+              ${shop.phone ? `<div>Tel: ${escapeHtml(shop.phone)}</div>` : ''}
+              <div style="margin-top:6px; font-size:11px;">Receipt #${sale.id}</div>
+              <div style="font-size:11px;">${formatTimestamp(sale.timestamp)}</div>
+            </div>
+
+            <div style="margin:8px 0;">
+              ${sale.items.map(item => `
+                <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                  <span>${escapeHtml(item.name)} &times; ${item.qty}</span>
+                  <span class="num">${formatCurrency(item.qty * item.price)}</span>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="receipt-divider"></div>
+
+            <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:15px; margin:6px 0;">
+              <span>TOTAL</span>
+              <span class="num">${formatCurrency(sale.total)}</span>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; font-size:12px;">
+              <span>Paid via ${sale.paymentMethod}</span>
+              <span class="num">${formatCurrency(sale.amountTendered || sale.total)}</span>
+            </div>
+
+            ${sale.change > 0 ? `
+              <div style="display:flex; justify-content:space-between; font-size:12px;">
+                <span>Change Returned</span>
+                <span class="num">${formatCurrency(sale.change)}</span>
+              </div>
+            ` : ''}
+
+            <div class="receipt-divider"></div>
+            <div class="receipt-barcode">||| | |||| | ||| || |||</div>
+            <div style="text-align:center; font-size:11px; margin-top:4px;">Thank you for your business!</div>
+          </div>
+        </div>
+
+        <!-- Receipt Actions -->
+        <div class="no-print" style="display:flex; gap:10px; margin-top:20px;">
+          <button class="btn btn-primary btn-block" onclick="window.print()">
+            Print Thermal Receipt
+          </button>
+          <button class="btn btn-secondary btn-block" onclick="shareReceiptToWhatsApp(currentReceiptModal)">
+            Share via WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// Restock Modal Renderer
+function renderRestockModal() {
+  if (!activeRestockProductId) return '';
+  const shop = getCurrentShop();
+  const product = shop ? shop.products.find(p => p.id === activeRestockProductId) : null;
+  if (!product) return '';
+
+  return `
+    <div class="modal-overlay" onclick="if(event.target === this) { activeRestockProductId = null; renderApp(); }">
+      <div class="modal-content" style="max-width:380px;">
+        <div class="modal-header">
+          <h3 class="modal-title">Restock Inventory</h3>
+          <button class="close-btn" onclick="activeRestockProductId = null; renderApp();">&times;</button>
+        </div>
+        <p style="font-size:14px; color:var(--text-muted); margin:0 0 16px;">
+          Adding units to <strong>${escapeHtml(product.name)}</strong> (currently ${product.stock} in stock).
+        </p>
+
+        <form onsubmit="handleConfirmRestock(event)">
+          <div class="form-group">
+            <label class="form-label">Units Purchased / Added</label>
+            <input name="qty" type="number" min="1" class="form-input" placeholder="e.g. 10" required autofocus>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" style="margin-top:14px;">
+            Update Stock Count
+          </button>
+        </form>
+      </div>
+    </div>
+  `;
+}
+
+// Main App Shell Renderer
+function renderApp() {
+  const root = document.getElementById('app');
+  const modalRoot = document.getElementById('modal-root');
+  if (!root) return;
+
+  // Set theme attribute
+  document.documentElement.setAttribute('data-theme', AppState.theme || 'light');
+
+  // Check login state
+  const user = getCurrentUser();
+  if (!user) {
+    root.innerHTML = renderAuthView();
+    if (modalRoot) modalRoot.innerHTML = '';
+    return;
+  }
+
+  // Check shop setup
+  const shop = getCurrentShop();
+  if (!shop) {
+    root.innerHTML = renderSetupView();
+    if (modalRoot) modalRoot.innerHTML = '';
+    return;
+  }
+
+  const tabs = [
+    { id: 'dash', label: 'Dashboard' },
+    { id: 'prod', label: 'Inventory' },
+    { id: 'sales', label: 'POS / Sell' },
+    { id: 'exp', label: 'Expenses' },
+    { id: 'adv', label: 'AI Advisor' },
+    { id: 'set', label: 'Settings' }
+  ];
+
+  root.innerHTML = `
+    <div class="app-layout">
+      <!-- Desktop Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="sidebar-logo">S</div>
+          <div>
+            <h2 class="sidebar-title">SmartShop</h2>
+            <div class="sidebar-shop-name">${escapeHtml(shop.name)}</div>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          ${tabs.map(t => `
+            <button class="nav-link ${currentTab === t.id ? 'active' : ''}" onclick="currentTab='${t.id}'; renderApp();">
+              <span>${t.label}</span>
+            </button>
+          `).join('')}
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="nav-link" onclick="toggleAppTheme()">
+            <span>${AppState.theme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode'}</span>
+          </button>
+          <button class="nav-link" onclick="handleLogout()">
+            <span>Log Out</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main App Content -->
+      <div class="main-content">
+        <!-- Top App Bar -->
+        <header class="top-bar">
+          <div class="top-bar-left">
+            <div class="mobile-brand">
+              <div class="sidebar-logo" style="width:30px; height:30px; font-size:16px;">S</div>
+              <strong style="font-size:16px;">${escapeHtml(shop.name)}</strong>
+            </div>
+          </div>
+          <div class="top-bar-right">
+            ${navigator.onLine ? '' : `<span class="badge badge-warning">Offline Mode</span>`}
+            <button class="btn btn-icon" onclick="toggleAppTheme()" title="Toggle Theme">
+              ${AppState.theme === 'dark' ? '☀️' : '🌙'}
+            </button>
+          </div>
+        </header>
+
+        ${!navigator.onLine ? `
+          <div class="offline-banner">
+            Working Offline. Sales & inventory changes are saved locally on this device.
+          </div>
+        ` : ''}
+
+        ${feedbackMessage.text ? `
+          <div class="container" style="padding-bottom:0;">
+            <div class="badge ${feedbackMessage.type === 'error' ? 'badge-danger' : 'badge-success'}" style="padding:10px 14px; width:100%; font-size:13.5px; border-radius:var(--radius-md);">
+              ${escapeHtml(feedbackMessage.text)}
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- Active View -->
+        <main class="container">
+          ${currentTab === 'dash' ? renderDashboard() :
+            currentTab === 'prod' ? renderProducts() :
+            currentTab === 'sales' ? renderSalesPOS() :
+            currentTab === 'exp' ? renderExpenses() :
+            currentTab === 'adv' ? renderAdvisor() :
+            currentTab === 'set' ? renderSettings() : ''}
+        </main>
+      </div>
+
+      <!-- Mobile Bottom Navigation Bar -->
+      <nav class="mobile-nav">
+        ${tabs.map(t => `
+          <button class="mobile-nav-btn ${currentTab === t.id ? 'active' : ''}" onclick="currentTab='${t.id}'; renderApp();">
+            <span>${t.label}</span>
+          </button>
+        `).join('')}
+      </nav>
+    </div>
+  `;
+
+  // Render active modals
+  if (modalRoot) {
+    modalRoot.innerHTML = renderReceiptModal() + renderRestockModal();
+  }
+}
+
+// Initial Listeners & App Mount
+window.addEventListener('online', renderApp);
+window.addEventListener('offline', renderApp);
+window.addEventListener('DOMContentLoaded', renderApp);
+
+renderApp();
+
+  </script>
+</body>
+</html>

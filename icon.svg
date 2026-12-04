@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b2f23"/>
+      <stop offset="60%" stop-color="#14633f"/>
+      <stop offset="100%" stop-color="#1b8a54"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <!-- Background with rounded corners -->
+  <rect width="512" height="512" rx="108" fill="url(#bg)"/>
+  
+  <!-- Outer Store Roof / Awning -->
+  <path d="M96 200 L256 100 L416 200 L96 200 Z" fill="url(#gold)"/>
+  
+  <!-- Shop Bag / Base -->
+  <rect x="120" y="210" width="272" height="200" rx="20" fill="#ffffff" fill-opacity="0.95"/>
+  
+  <!-- Shopping Bag Handles -->
+  <path d="M190 210 V160 C190 125, 322 125, 322 160 V210" fill="none" stroke="#0f3d2e" stroke-width="22" stroke-linecap="round"/>
+  
+  <!-- Growth Trend Arrow & Sparkle inside -->
+  <path d="M170 340 L230 280 L280 310 L340 250" fill="none" stroke="#10b981" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="345,245 320,245 345,270" fill="#10b981"/>
+  
+  <!-- Accent Badge / Coin -->
+  <circle cx="360" cy="350" r="38" fill="url(#gold)"/>
+  <text x="360" y="362" font-family="sans-serif" font-size="34" font-weight="bold" fill="#0f3d2e" text-anchor="middle">S</text>
+</svg>

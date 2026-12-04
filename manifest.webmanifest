@@ -1,0 +1,52 @@
+{
+  "name": "SmartShop - Shop & Inventory Manager",
+  "short_name": "SmartShop",
+  "description": "Smart retail sales, inventory, and profit tracking with AI business advice.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f3d2e",
+  "theme_color": "#0f3d2e",
+  "orientation": "portrait-primary",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "New Sale",
+      "short_name": "Sale",
+      "description": "Record a new customer sale",
+      "url": "./index.html#sales"
+    },
+    {
+      "name": "Products & Stock",
+      "short_name": "Stock",
+      "description": "Check inventory and restock",
+      "url": "./index.html#prod"
+    },
+    {
+      "name": "AI Advisor",
+      "short_name": "Advisor",
+      "description": "View business recommendations",
+      "url": "./index.html#adv"
+    }
+  ]
+}
