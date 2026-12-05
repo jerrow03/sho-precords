@@ -1,13 +1,13 @@
-const CACHE_NAME = 'smartshop-v2.0.0';
+const CACHE_NAME = 'smartshop-v2.0.1';
 const ASSETS = [
   './',
   './index.html',
   './app.js',
   './app.css',
   './manifest.webmanifest',
-  './icons/icon.svg',
-  './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icon.svg',
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 // Install: Precache app shell
@@ -82,4 +82,3 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
-
