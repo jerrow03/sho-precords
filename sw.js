@@ -1,4 +1,4 @@
-const CACHE_NAME = 'smartshop-v2.0.1';
+const CACHE_NAME = 'smartshop-v2.0.2';
 const ASSETS = [
   './',
   './index.html',
@@ -82,3 +82,4 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
