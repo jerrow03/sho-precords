@@ -75,7 +75,7 @@ function getCurrentShop() {
 }
 
 // Application Navigation & Modal State
-let currentTab = 'dash';
+let currentTab = ['dash', 'prod', 'sales', 'exp', 'adv', 'set'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'dash';
 let authMode = 'login'; // 'login' | 'register'
 let feedbackMessage = { type: '', text: '' };
 let activeCart = [];
@@ -83,6 +83,28 @@ let searchQuery = '';
 let activeCategoryFilter = 'all';
 let currentReceiptModal = null; // Holds sale object for receipt modal
 let activeRestockProductId = null;
+
+function openReceiptById(saleId) {
+  const shop = getCurrentShop();
+  if (!shop) return;
+  const sale = shop.sales.find(s => s.id === saleId);
+  if (sale) {
+    currentReceiptModal = sale;
+    renderApp();
+  }
+}
+
+function updateProductSearch(val) {
+  searchQuery = val;
+  const el = document.getElementById('inv-results');
+  if (el) el.innerHTML = renderProductResultsMarkup();
+}
+
+function updatePosSearch(val) {
+  searchQuery = val;
+  const el = document.getElementById('pos-product-grid');
+  if (el) el.innerHTML = renderPosProductGridMarkup();
+}
 
 // --- Notification Banner ---
 function notify(text, type = 'success') {
@@ -744,7 +766,7 @@ function renderDashboard() {
         <h1 class="page-title">${escapeHtml(shop.name)}</h1>
         <p class="page-subtitle">${escapeHtml(shop.type)} &bull; ${m.lowStockItems.length > 0 ? `<span style="color:var(--danger-text); font-weight:700;">${m.lowStockItems.length} items low in stock</span>` : 'Stock healthy'}</p>
       </div>
-      <div style="display:flex; gap:8px; margin-top:8px;">
+      <div class="header-actions">
         <button class="btn btn-primary" onclick="currentTab='sales'; renderApp();">
           + Record Sale
         </button>
@@ -842,16 +864,105 @@ function renderDashboard() {
   `;
 }
 
-// View: Products & Inventory
-function renderProducts() {
+function renderProductResultsMarkup() {
   const shop = getCurrentShop();
-  const categories = ['all', ...new Set(shop.products.map(p => p.category))];
-
+  if (!shop) return '';
   const filtered = shop.products.filter(p => {
     const matchesCat = activeCategoryFilter === 'all' || p.category === activeCategoryFilter;
     const matchesQuery = !searchQuery || p.name.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCat && matchesQuery;
   });
+
+  if (filtered.length === 0) {
+    return `
+      <div class="card" style="text-align:center; padding:32px; color:var(--text-muted);">
+        No products found. Add your first product above.
+      </div>
+    `;
+  }
+
+  return `
+    <!-- Desktop Table -->
+    <div class="card table-responsive desktop-table-wrap" style="padding:0;">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Cost Price</th>
+            <th>Selling Price</th>
+            <th>Margin</th>
+            <th>Stock Status</th>
+            <th style="text-align:right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${filtered.map(p => {
+            const margin = p.price > 0 ? Math.round(((p.price - p.cost) / p.price) * 100) : 0;
+            const isLow = p.stock <= (p.minStock || 5);
+            return `
+              <tr>
+                <td style="font-weight:600;">${escapeHtml(p.name)}</td>
+                <td><span class="badge badge-neutral">${escapeHtml(p.category)}</span></td>
+                <td class="num">${formatCurrency(p.cost)}</td>
+                <td class="num font-bold">${formatCurrency(p.price)}</td>
+                <td><span class="badge ${margin >= 20 ? 'badge-success' : 'badge-warning'}">${margin}%</span></td>
+                <td>
+                  <span class="badge ${p.stock === 0 ? 'badge-danger' : isLow ? 'badge-warning' : 'badge-success'}">
+                    ${p.stock === 0 ? 'Out of stock' : `${p.stock} units`}
+                  </span>
+                </td>
+                <td style="text-align:right; white-space:nowrap;">
+                  <button class="btn btn-sm btn-secondary" onclick="openRestockModal('${p.id}')">
+                    + Restock
+                  </button>
+                  <button class="btn btn-sm btn-danger" onclick="handleDeleteProduct('${p.id}')">
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            `;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Mobile Card List -->
+    <div class="mobile-card-list">
+      ${filtered.map(p => {
+        const margin = p.price > 0 ? Math.round(((p.price - p.cost) / p.price) * 100) : 0;
+        const isLow = p.stock <= (p.minStock || 5);
+        return `
+          <div class="mobile-item-card">
+            <div class="mobile-item-top">
+              <div>
+                <div style="font-weight:700; font-size:15px;">${escapeHtml(p.name)}</div>
+                <span class="badge badge-neutral" style="margin-top:4px;">${escapeHtml(p.category)}</span>
+              </div>
+              <span class="badge ${p.stock === 0 ? 'badge-danger' : isLow ? 'badge-warning' : 'badge-success'}">
+                ${p.stock === 0 ? 'Out of stock' : `${p.stock} units`}
+              </span>
+            </div>
+            <div class="mobile-item-meta">
+              <span>Sell: <strong class="num" style="color:var(--text-main);">${formatCurrency(p.price)}</strong></span>
+              <span>Cost: <span class="num">${formatCurrency(p.cost)}</span></span>
+              <span>Margin: <strong>${margin}%</strong></span>
+            </div>
+            <div class="mobile-item-actions">
+              <button class="btn btn-sm btn-secondary" onclick="openRestockModal('${p.id}')">+ Restock</button>
+              <button class="btn btn-sm btn-danger" onclick="handleDeleteProduct('${p.id}')">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+// View: Products & Inventory
+function renderProducts() {
+  const shop = getCurrentShop();
+  const categories = ['all', ...new Set(shop.products.map(p => p.category))];
 
   return `
     <div class="page-header">
@@ -859,7 +970,7 @@ function renderProducts() {
         <h1 class="page-title">Products & Inventory</h1>
         <p class="page-subtitle">${shop.products.length} products listed in catalog</p>
       </div>
-      <div>
+      <div class="header-actions">
         <button class="btn btn-secondary" onclick="exportShopData()">
           Export Inventory
         </button>
@@ -906,11 +1017,11 @@ function renderProducts() {
     </div>
 
     <!-- Search & Filter Controls -->
-    <div style="display:flex; gap:12px; margin-bottom:16px; flex-wrap:wrap;">
-      <input type="text" class="form-input" style="max-width:280px;" placeholder="Search products..." 
-        value="${escapeHtml(searchQuery)}" oninput="searchQuery = this.value; renderApp();">
+    <div style="display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap; align-items:center;">
+      <input type="search" class="form-input" style="flex:1 1 220px;" placeholder="Search products..." 
+        value="${escapeHtml(searchQuery)}" oninput="updateProductSearch(this.value)">
       
-      <div style="display:flex; gap:6px; overflow-x:auto;">
+      <div style="display:flex; gap:6px; overflow-x:auto; max-width:100%; padding-bottom:2px;">
         ${categories.map(cat => `
           <button class="btn btn-sm ${activeCategoryFilter === cat ? 'btn-primary' : 'btn-secondary'}"
             onclick="activeCategoryFilter = '${escapeHtml(cat)}'; renderApp();">
@@ -920,63 +1031,36 @@ function renderProducts() {
       </div>
     </div>
 
-    <!-- Products Table -->
-    <div class="card table-responsive" style="padding:0;">
-      <table class="table">
-        <thead>
-          <tr>
-            <th>Product</th>
-            <th>Category</th>
-            <th>Cost Price</th>
-            <th>Selling Price</th>
-            <th>Margin</th>
-            <th>Stock Status</th>
-            <th style="text-align:right;">Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${filtered.length === 0 ? `
-            <tr>
-              <td colspan="7" style="text-align:center; padding:32px; color:var(--text-muted);">
-                No products found. Add your first product above.
-              </td>
-            </tr>
-          ` : filtered.map(p => {
-            const margin = p.price > 0 ? Math.round(((p.price - p.cost) / p.price) * 100) : 0;
-            const isLow = p.stock <= (p.minStock || 5);
-            return `
-              <tr>
-                <td style="font-weight:600;">${escapeHtml(p.name)}</td>
-                <td><span class="badge badge-neutral">${escapeHtml(p.category)}</span></td>
-                <td class="num">${formatCurrency(p.cost)}</td>
-                <td class="num font-bold">${formatCurrency(p.price)}</td>
-                <td><span class="badge ${margin >= 20 ? 'badge-success' : 'badge-warning'}">${margin}%</span></td>
-                <td>
-                  <span class="badge ${p.stock === 0 ? 'badge-danger' : isLow ? 'badge-warning' : 'badge-success'}">
-                    ${p.stock === 0 ? 'Out of stock' : `${p.stock} units`}
-                  </span>
-                </td>
-                <td style="text-align:right;">
-                  <button class="btn btn-sm btn-secondary" onclick="openRestockModal('${p.id}')">
-                    + Restock
-                  </button>
-                  <button class="btn btn-sm btn-danger" onclick="handleDeleteProduct('${p.id}')">
-                    Delete
-                  </button>
-                </td>
-              </tr>
-            `;
-          }).join('')}
-        </tbody>
-      </table>
-    </div>
+    <div id="inv-results">${renderProductResultsMarkup()}</div>
   `;
+}
+
+function renderPosProductGridMarkup() {
+  const shop = getCurrentShop();
+  if (!shop) return '';
+  const items = shop.products.filter(p => !searchQuery || p.name.toLowerCase().includes(searchQuery.toLowerCase()));
+  if (items.length === 0) {
+    return `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--text-muted);">No matching products found.</div>`;
+  }
+  return items.map(p => `
+    <div class="product-item-card ${p.stock <= 0 ? 'out-of-stock' : ''}" onclick="addToCart('${p.id}')">
+      <div>
+        <div style="font-weight:700; font-size:13.5px; margin-bottom:3px; word-break:break-word;">${escapeHtml(p.name)}</div>
+        <div style="font-size:11.5px; color:var(--text-muted);">${escapeHtml(p.category)}</div>
+      </div>
+      <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; gap:4px; flex-wrap:wrap;">
+        <span class="num" style="font-weight:800; font-size:13.5px; color:var(--pri-600);">${formatCurrency(p.price)}</span>
+        <span class="badge ${p.stock <= 5 ? 'badge-warning' : 'badge-neutral'}">${p.stock} left</span>
+      </div>
+    </div>
+  `).join('');
 }
 
 // View: Point of Sale (POS)
 function renderSalesPOS() {
   const shop = getCurrentShop();
   const cartTotal = activeCart.reduce((sum, item) => sum + item.qty * item.price, 0);
+  const cartQty = activeCart.reduce((sum, item) => sum + item.qty, 0);
 
   return `
     <div class="page-header">
@@ -986,49 +1070,43 @@ function renderSalesPOS() {
       </div>
     </div>
 
+    ${activeCart.length > 0 ? `
+      <button type="button" class="pos-cart-jump" onclick="document.getElementById('pos-cart-box')?.scrollIntoView({behavior:'smooth'});">
+        <span>🛒 ${cartQty} item${cartQty === 1 ? '' : 's'} in cart</span>
+        <span class="num">${formatCurrency(cartTotal)} &bull; Checkout ↓</span>
+      </button>
+    ` : ''}
+
     <div class="pos-layout">
       <!-- Product Selection Grid -->
       <div>
-        <div style="margin-bottom:14px;">
-          <input type="text" class="form-input" placeholder="Search product to sell..." 
-            value="${escapeHtml(searchQuery)}" oninput="searchQuery = this.value; renderApp();">
+        <div style="margin-bottom:12px;">
+          <input type="search" class="form-input" placeholder="Search product to sell..." 
+            value="${escapeHtml(searchQuery)}" oninput="updatePosSearch(this.value)">
         </div>
 
-        <div class="product-grid">
-          ${shop.products
-            .filter(p => !searchQuery || p.name.toLowerCase().includes(searchQuery.toLowerCase()))
-            .map(p => `
-              <div class="product-item-card ${p.stock <= 0 ? 'out-of-stock' : ''}" onclick="addToCart('${p.id}')">
-                <div>
-                  <div style="font-weight:700; font-size:14px; margin-bottom:4px;">${escapeHtml(p.name)}</div>
-                  <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(p.category)}</div>
-                </div>
-                <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center;">
-                  <span class="num" style="font-weight:800; color:var(--pri-700);">${formatCurrency(p.price)}</span>
-                  <span class="badge ${p.stock <= 5 ? 'badge-warning' : 'badge-neutral'}">${p.stock} left</span>
-                </div>
-              </div>
-            `).join('')}
+        <div id="pos-product-grid" class="product-grid">
+          ${renderPosProductGridMarkup()}
         </div>
       </div>
 
       <!-- Live Cart & Checkout Box -->
       <div>
-        <div class="cart-box">
+        <div id="pos-cart-box" class="cart-box">
           <div class="card-header" style="margin-bottom:12px;">
             <h3 class="card-title">Current Customer Sale</h3>
             <span class="badge badge-success">${activeCart.length} items</span>
           </div>
 
-          <div style="min-height: 180px; max-height: 320px; overflow-y: auto; margin-bottom: 16px;">
+          <div style="min-height: 120px; max-height: 320px; overflow-y: auto; margin-bottom: 14px;">
             ${activeCart.length === 0 ? `
-              <div style="text-align:center; padding:40px 10px; color:var(--text-muted); font-size:13.5px;">
-                Cart is empty. Tap any product on the left to add items.
+              <div style="text-align:center; padding:28px 10px; color:var(--text-muted); font-size:13.5px;">
+                Cart is empty. Tap any product to add items.
               </div>
             ` : activeCart.map(item => `
               <div class="cart-item-row">
-                <div style="flex:1;">
-                  <div style="font-weight:600; font-size:13.5px;">${escapeHtml(item.name)}</div>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-weight:600; font-size:13.5px; word-break:break-word;">${escapeHtml(item.name)}</div>
                   <div class="num" style="font-size:12px; color:var(--text-muted);">${formatCurrency(item.price)} each</div>
                 </div>
                 <div class="cart-stepper">
@@ -1036,7 +1114,7 @@ function renderSalesPOS() {
                   <span class="num font-bold" style="font-size:13px; min-width:18px; text-align:center;">${item.qty}</span>
                   <button type="button" class="cart-step-btn" onclick="updateCartQuantity('${item.productId}', 1)">+</button>
                 </div>
-                <div class="num font-bold" style="min-width:70px; text-align:right;">
+                <div class="num font-bold" style="min-width:66px; text-align:right; font-size:13px;">
                   ${formatCurrency(item.qty * item.price)}
                 </div>
               </div>
@@ -1051,7 +1129,7 @@ function renderSalesPOS() {
                   <span>Subtotal</span>
                   <span class="num font-bold">${formatCurrency(cartTotal)}</span>
                 </div>
-                <div style="display:flex; justify-content:space-between; font-size:18px; font-weight:800; color:var(--pri-800);">
+                <div style="display:flex; justify-content:space-between; font-size:18px; font-weight:800; color:var(--pri-600);">
                   <span>Total Due</span>
                   <span class="num">${formatCurrency(cartTotal)}</span>
                 </div>
@@ -1072,7 +1150,7 @@ function renderSalesPOS() {
                 <input name="amountTendered" type="number" step="any" class="form-input" placeholder="${cartTotal}">
               </div>
 
-              <button type="submit" class="btn btn-primary btn-block" style="padding:12px; font-size:16px;">
+              <button type="submit" class="btn btn-primary btn-block" style="padding:12px; font-size:15.5px;">
                 Complete & Print Receipt
               </button>
             </form>
@@ -1081,12 +1159,14 @@ function renderSalesPOS() {
       </div>
     </div>
 
-    <!-- Sales History Table -->
-    <div class="card" style="margin-top:24px;">
-      <div class="card-header">
+    <!-- Sales History -->
+    <div style="margin-top:20px;">
+      <div class="card-header" style="margin-bottom:12px;">
         <h3 class="card-title">Past Sales History</h3>
       </div>
-      <div class="table-responsive">
+
+      <!-- Desktop Sales Table -->
+      <div class="card table-responsive desktop-table-wrap" style="padding:0;">
         <table class="table">
           <thead>
             <tr>
@@ -1106,10 +1186,10 @@ function renderSalesPOS() {
                 <td style="font-family:var(--font-mono); font-weight:700;">${s.id}</td>
                 <td>${formatTimestamp(s.timestamp)}</td>
                 <td>${s.items.map(i => `${escapeHtml(i.name)} &times; ${i.qty}`).join(', ')}</td>
-                <td><span class="badge badge-neutral">${s.paymentMethod}</span></td>
+                <td><span class="badge badge-neutral">${escapeHtml(s.paymentMethod)}</span></td>
                 <td class="num font-bold">${formatCurrency(s.total)}</td>
                 <td style="text-align:right;">
-                  <button class="btn btn-sm btn-secondary" onclick="currentReceiptModal = ${JSON.stringify(s).replace(/"/g, '&quot;')}; renderApp();">
+                  <button class="btn btn-sm btn-secondary" onclick="openReceiptById('${s.id}')">
                     View
                   </button>
                 </td>
@@ -1117,6 +1197,30 @@ function renderSalesPOS() {
             `).join('')}
           </tbody>
         </table>
+      </div>
+
+      <!-- Mobile Sales Cards -->
+      <div class="mobile-card-list">
+        ${shop.sales.length === 0 ? `
+          <div class="card" style="text-align:center; padding:24px; color:var(--text-muted);">No sales recorded yet.</div>
+        ` : shop.sales.map(s => `
+          <div class="mobile-item-card">
+            <div class="mobile-item-top">
+              <div>
+                <div style="font-family:var(--font-mono); font-weight:700; font-size:13.5px;">${s.id}</div>
+                <div style="font-size:12px; color:var(--text-muted);">${formatTimestamp(s.timestamp)}</div>
+              </div>
+              <div class="num" style="font-weight:800; font-size:15px; color:var(--pri-600);">${formatCurrency(s.total)}</div>
+            </div>
+            <div style="font-size:13px; color:var(--text-main);">
+              ${s.items.map(i => `${escapeHtml(i.name)} &times; ${i.qty}`).join(', ')}
+            </div>
+            <div class="mobile-item-actions" style="align-items:center;">
+              <span class="badge badge-neutral">${escapeHtml(s.paymentMethod)}</span>
+              <button class="btn btn-sm btn-secondary" style="margin-left:auto; flex:0 0 auto;" onclick="openReceiptById('${s.id}')">View Receipt</button>
+            </div>
+          </div>
+        `).join('')}
       </div>
     </div>
   `;
@@ -1174,8 +1278,8 @@ function renderExpenses() {
       </form>
     </div>
 
-    <!-- Expenses Table -->
-    <div class="card table-responsive" style="padding:0;">
+    <!-- Expenses Table (Desktop) -->
+    <div class="card table-responsive desktop-table-wrap" style="padding:0;">
       <table class="table">
         <thead>
           <tr>
@@ -1204,6 +1308,27 @@ function renderExpenses() {
           `).join('')}
         </tbody>
       </table>
+    </div>
+
+    <!-- Expenses Mobile Cards -->
+    <div class="mobile-card-list">
+      ${shop.expenses.length === 0 ? `
+        <div class="card" style="text-align:center; padding:24px; color:var(--text-muted);">No expenses logged yet.</div>
+      ` : shop.expenses.map(x => `
+        <div class="mobile-item-card">
+          <div class="mobile-item-top">
+            <div>
+              <div style="font-weight:700; font-size:14.5px;">${escapeHtml(x.description)}</div>
+              <div style="font-size:12px; color:var(--text-muted);">${formatTimestamp(x.timestamp)}</div>
+            </div>
+            <div class="num font-bold" style="color:var(--danger-text); font-size:15px;">- ${formatCurrency(x.amount)}</div>
+          </div>
+          <div class="mobile-item-actions" style="align-items:center;">
+            <span class="badge badge-neutral">${escapeHtml(x.category)}</span>
+            <button class="btn btn-sm btn-danger" style="margin-left:auto; flex:0 0 auto;" onclick="handleDeleteExpense('${x.id}')">Delete</button>
+          </div>
+        </div>
+      `).join('')}
     </div>
   `;
 }
@@ -1390,11 +1515,11 @@ function renderReceiptModal() {
         </div>
 
         <!-- Receipt Actions -->
-        <div class="no-print" style="display:flex; gap:10px; margin-top:20px;">
-          <button class="btn btn-primary btn-block" onclick="window.print()">
+        <div class="receipt-actions no-print">
+          <button class="btn btn-primary" onclick="window.print()">
             Print Thermal Receipt
           </button>
-          <button class="btn btn-secondary btn-block" onclick="shareReceiptToWhatsApp(currentReceiptModal)">
+          <button class="btn btn-secondary" onclick="shareReceiptToWhatsApp(currentReceiptModal)">
             Share via WhatsApp
           </button>
         </div>
@@ -1461,13 +1586,14 @@ function renderApp() {
   }
 
   const tabs = [
-    { id: 'dash', label: 'Dashboard' },
-    { id: 'prod', label: 'Inventory' },
-    { id: 'sales', label: 'POS / Sell' },
-    { id: 'exp', label: 'Expenses' },
-    { id: 'adv', label: 'AI Advisor' },
-    { id: 'set', label: 'Settings' }
+    { id: 'dash', label: 'Dashboard', short: 'Home', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>' },
+    { id: 'prod', label: 'Inventory', short: 'Stock', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>' },
+    { id: 'sales', label: 'POS / Sell', short: 'Sell', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>' },
+    { id: 'exp', label: 'Expenses', short: 'Expenses', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>' },
+    { id: 'adv', label: 'AI Advisor', short: 'Advisor', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>' },
+    { id: 'set', label: 'Settings', short: 'Settings', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>' }
   ];
+  const cartCount = activeCart.reduce((sum, item) => sum + item.qty, 0);
 
   root.innerHTML = `
     <div class="app-layout">
@@ -1546,7 +1672,9 @@ function renderApp() {
       <nav class="mobile-nav">
         ${tabs.map(t => `
           <button class="mobile-nav-btn ${currentTab === t.id ? 'active' : ''}" onclick="currentTab='${t.id}'; renderApp();">
-            <span>${t.label}</span>
+            ${t.icon}
+            <span>${t.short}</span>
+            ${t.id === 'sales' && cartCount > 0 ? `<span class="mobile-nav-badge">${cartCount}</span>` : ''}
           </button>
         `).join('')}
       </nav>
